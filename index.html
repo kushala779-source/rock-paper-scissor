@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rock Paper Scissors</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-container">
+    <header class="game-header">
+      <h1>Rock Paper Scissors</h1>
+      <p class="subtitle">Pick your move and test your luck against the computer</p>
+    </header>
+
+    <!-- Difficulty Selector -->
+    <section class="difficulty-section" aria-label="Difficulty level">
+      <div class="section-label">Difficulty</div>
+      <div class="difficulty-buttons" role="group" aria-label="Select difficulty">
+        <button type="button" class="diff-btn active" data-level="easy">Easy</button>
+        <button type="button" class="diff-btn" data-level="medium">Medium</button>
+        <button type="button" class="diff-btn" data-level="hard">Hard</button>
+      </div>
+      <p id="difficulty-hint" class="difficulty-hint">Easy: Higher chance to win</p>
+    </section>
+
+    <!-- Scoreboard: Wins, Losses, Ties -->
+    <section class="scoreboard" aria-label="Scoreboard">
+      <div class="score-card score-wins">
+        <span class="score-label">Wins</span>
+        <span id="wins-count" class="score-value">0</span>
+      </div>
+      <div class="score-card score-losses">
+        <span class="score-label">Losses</span>
+        <span id="losses-count" class="score-value">0</span>
+      </div>
+      <div class="score-card score-ties">
+        <span class="score-label">Ties</span>
+        <span id="ties-count" class="score-value">0</span>
+      </div>
+    </section>
+
+    <!-- Battle Arena -->
+    <section class="arena" aria-label="Game arena">
+      <div class="fighter fighter-user" id="user-card">
+        <span class="fighter-name">You</span>
+        <div id="user-hand" class="hand-stage" aria-live="polite"></div>
+        <span id="user-choice-label" class="choice-label">Ready</span>
+      </div>
+
+      <div class="vs-badge" aria-hidden="true">VS</div>
+
+      <div class="fighter fighter-computer" id="computer-card">
+        <span class="fighter-name">Computer</span>
+        <div id="computer-hand" class="hand-stage mirrored" aria-live="polite"></div>
+        <span id="computer-choice-label" class="choice-label">Ready</span>
+      </div>
+    </section>
+
+    <!-- Round Status -->
+    <div id="result-banner" class="result-banner" role="status" aria-live="polite">
+      Choose Rock, Paper, or Scissors to start!
+    </div>
+
+    <!-- Player Controls -->
+    <section class="controls" aria-label="Choose your move">
+      <button type="button" class="move-btn" data-move="rock">
+        <span class="move-icon" data-icon="rock"></span>
+        <span>Rock</span>
+      </button>
+      <button type="button" class="move-btn" data-move="paper">
+        <span class="move-icon" data-icon="paper"></span>
+        <span>Paper</span>
+      </button>
+      <button type="button" class="move-btn" data-move="scissors">
+        <span class="move-icon" data-icon="scissors"></span>
+        <span>Scissors</span>
+      </button>
+    </section>
+
+    <footer class="game-footer">
+      <button type="button" id="reset-btn" class="reset-btn">Reset Score</button>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
